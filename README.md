@@ -8,16 +8,18 @@ The image contains the set of system packages every PayRam deployment needs — 
 
 | Component | Version | Source |
 |---|---|---|
-| Debian | 13 (trixie), current point release | `debian:trixie-slim` + `apt-get upgrade` |
-| Node.js | 26.13.1 (LTS from 28 Oct 2026) | official `node:26.13.1-trixie-slim` image |
-| npm | 11.20.0 (comes with Node.js 26.13.1) | same image |
-| PostgreSQL | 17 (latest minor) | `apt.postgresql.org` |
-| Redis | latest release (modules off) | `packages.redis.io` |
-| nginx | 1.30.7 (pinned) | `nginx.org` |
-| Supervisor, gettext-base, wget | Debian 13 | apt |
+| Debian | 13.8 (trixie), with every security update at build time | `debian:trixie-20261123-slim` (pinned by digest) + `apt-get upgrade` |
+| Node.js | 26.13.1 (LTS) | official `node:26.13.1-trixie-slim` image (pinned by digest) |
+| npm | 11.21.3 | registry tarball, pinned by checksum |
+| PostgreSQL | 17.12 (pinned; stays on 17) | `apt.postgresql.org` |
+| Redis | 8.12.0 (pinned, modules off) | `packages.redis.io` |
+| nginx | 1.30.8 (pinned, stable line) | `nginx.org` |
+| OpenSSL | 3.5.9 | Debian 13 |
+| Supervisor 4.2.5, gettext-base, wget | Debian 13 | apt |
 
-Repository signing keys are pinned by checksum in the Dockerfile; a key
-change fails the build until the new key is checked and its checksum
+Base images are pinned by tag and digest, the vendor packages by exact
+version, and the repository signing keys and the npm tarball by checksum. A
+changed key or tarball fails the build until it is checked and its checksum
 updated.
 
 Nothing proprietary — this image is deliberately public so anyone can inspect, reproduce, or pull without authentication.
