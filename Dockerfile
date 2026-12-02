@@ -22,7 +22,7 @@
 # Node.js comes from the official image, pinned to an exact release of the
 # 26 line, LTS since 28 October 2026. Debian stable ships Node.js 20, past
 # its end of life.
-FROM node:26.13.1-trixie-slim@sha256:abe7e5a82b61a8ef67b315b85497c9e65173387ccf2f4a029248184b8e020be5 AS node
+FROM node:26.14.0-trixie-slim@sha256:0266f6c9d930c7e62881a56f737231ea23fc02b0e96703da0784a09032f71389 AS node
 
 # npm itself comes from the registry, newer than the 11.20.0 Node.js ships:
 # 11.21.3 bundles the fixed undici (6.29.1) and brace-expansion (5.0.12), High

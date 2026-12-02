@@ -9,7 +9,7 @@ The image contains the set of system packages every PayRam deployment needs — 
 | Component | Version | Source |
 |---|---|---|
 | Debian | 13.8 (trixie), with every security update at build time | `debian:trixie-20261123-slim` (pinned by digest) + `apt-get upgrade` |
-| Node.js | 26.13.1 (LTS) | official `node:26.13.1-trixie-slim` image (pinned by digest) |
+| Node.js | 26.14.0 (LTS) | official `node:26.14.0-trixie-slim` image (pinned by digest) |
 | npm | 11.21.3 | registry tarball, pinned by checksum |
 | PostgreSQL | 17.12 (pinned; stays on 17) | `apt.postgresql.org` |
 | Redis | 8.12.0 (pinned, modules off) | `packages.redis.io` |
