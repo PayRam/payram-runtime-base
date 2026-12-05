@@ -24,15 +24,6 @@
 # its end of life.
 FROM node:26.14.0-trixie-slim@sha256:0266f6c9d930c7e62881a56f737231ea23fc02b0e96703da0784a09032f71389 AS node
 
-# npm itself comes from the registry, newer than the 11.20.0 Node.js ships:
-# 11.21.3 bundles the fixed undici (6.29.1) and brace-expansion (5.0.12), High
-# advisories in 11.20.0. Pinned by checksum (it matches the registry's sha512
-# integrity for this version). npm is not used at runtime, only kept for
-# anyone working inside the container, so it stays on the 11 line.
-FROM scratch AS npm
-ADD --checksum=sha256:ee5fc68e724c4bdba38db9d96d9c661d4e736e4be7001ae44d2fbbaa52159514 \
-    https://registry.npmjs.org/npm/-/npm-11.21.3.tgz /npm.tgz
-
 # Debian 13 by name and by dated build (13.8, 23 November 2026): `stable`
 # would jump to the next Debian release on its own the day it ships.
 FROM debian:trixie-20261123-slim@sha256:8aa5a7bf5a1955bddbe7d74fcdd0b91ab30e74362a8b73af672b0481b35b44a0
@@ -117,16 +108,16 @@ RUN --mount=type=cache,target=/var/cache/apt,sharing=locked \
     # always listed by MODULE LIST.)
     sed -i 's/^loadmodule /# loadmodule /' /etc/redis/redis.conf
 
-# The Node.js binary needs libatomic1 and libstdc++6, installed above.
+# Only the Node.js binary is copied (it needs libatomic1 and libstdc++6,
+# installed above). The image has no npm, npx or corepack on purpose: the
+# dashboard runs as `node .../next start`, nothing here installs packages at
+# run time, and npm's bundled tar has fixable HIGH advisories that no npm
+# release has picked up. Install dependencies in a builder image
+# (payram-core does, FROM node:26.14.0) and copy the result in.
 COPY --from=node /usr/local/bin/node /usr/local/bin/node
-RUN --mount=type=bind,from=npm,source=/npm.tgz,target=/tmp/npm.tgz \
-    mkdir -p /usr/local/lib/node_modules/npm && \
-    tar -xzf /tmp/npm.tgz -C /usr/local/lib/node_modules/npm \
-        --strip-components=1 --no-same-owner && \
-    ln -s ../lib/node_modules/npm/bin/npm-cli.js /usr/local/bin/npm && \
-    ln -s ../lib/node_modules/npm/bin/npx-cli.js /usr/local/bin/npx && \
-    node --version && npm --version && nginx -v && redis-server --version && \
-    /usr/lib/postgresql/17/bin/postgres --version
+RUN node --version && nginx -v && redis-server --version && \
+    /usr/lib/postgresql/17/bin/postgres --version && \
+    ! command -v npm && ! command -v npx && ! command -v corepack
 
 ENV PATH="/usr/lib/postgresql/17/bin:$PATH"
 
