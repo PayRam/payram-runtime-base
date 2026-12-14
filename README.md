@@ -10,7 +10,7 @@ The image contains the set of system packages every PayRam deployment needs — 
 |---|---|---|
 | Debian | 13.8 (trixie), with every security update at build time | `debian:trixie-20261123-slim` (pinned by digest) + `apt-get upgrade` |
 | Node.js | 26.14.0 (LTS) | official `node:26.14.0-trixie-slim` image (pinned by digest) |
-| npm | 11.21.3 | registry tarball, pinned by checksum |
+| npm, npx, corepack | none, on purpose | use a builder image for installs (payram-core builds the dashboard `FROM node:26.14.0`) |
 | PostgreSQL | 17.12 (pinned; stays on 17) | `apt.postgresql.org` |
 | Redis | 8.12.0 (pinned, modules off) | `packages.redis.io` |
 | nginx | 1.30.8 (pinned, stable line) | `nginx.org` |
@@ -18,8 +18,8 @@ The image contains the set of system packages every PayRam deployment needs — 
 | Supervisor 4.2.5, gettext-base, wget | Debian 13 | apt |
 
 Base images are pinned by tag and digest, the vendor packages by exact
-version, and the repository signing keys and the npm tarball by checksum. A
-changed key or tarball fails the build until it is checked and its checksum
+version, and the repository signing keys by checksum. A
+changed key fails the build until it is checked and its checksum
 updated.
 
 Nothing proprietary — this image is deliberately public so anyone can inspect, reproduce, or pull without authentication.
@@ -53,7 +53,20 @@ That single line replaces the ~25 lines of apt-install work in the old base stag
 2. Update `CHANGELOG.md` with a one-line entry.
 3. Commit to `main`.
 4. Tag: `git tag vX.Y.Z && git push origin vX.Y.Z`.
-5. GitHub Actions builds the image for `linux/amd64` and `linux/arm64`, then pushes it to GHCR under three tags: exact version, major, and `latest`.
+5. GitHub Actions builds the image, scans it with Trivy, and only if the scan passes builds for `linux/amd64` and `linux/arm64` and pushes it to GHCR under three tags: exact version, major, and `latest`.
+
+### Vulnerability scan
+
+Every pull request and tag build scans the image for known vulnerabilities (OS packages and anything installed with Node.js). The build fails on any HIGH or CRITICAL finding that has a fixed version (`--ignore-unfixed`), so a vulnerable image is never pushed. Trivy itself is pinned by tag and digest in `.github/workflows/build-and-push.yml`. To run the same scan locally:
+
+```bash
+docker build -t payram-runtime-base:scan .
+docker run --rm -v /var/run/docker.sock:/var/run/docker.sock \
+  ghcr.io/aquasecurity/trivy:0.77.0@sha256:6c905f47039ccead7e05e9c452b9a880e02d5a410d7eb6b70fa71fd9f7f54a36 \
+  image --scanners vuln --severity HIGH,CRITICAL --ignore-unfixed --exit-code 1 payram-runtime-base:scan
+```
+
+Docker reuses a cached `apt-get upgrade` layer, so use `--no-cache` to see what a fresh build gets.
 
 ### Versioning guidance
 
