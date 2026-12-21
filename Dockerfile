@@ -102,7 +102,7 @@ RUN --mount=type=cache,target=/var/cache/apt,sharing=locked \
         libatomic1 libstdc++6 \
         supervisor \
         wget \
-        nginx=1.30.8-1~trixie \
+        nginx=1.30.9-1~trixie \
         gettext-base \
         redis-server=6:8.12.0-1rl1~trixie1 redis-tools=6:8.12.0-1rl1~trixie1 \
         postgresql-17=17.12-1.pgdg13+1 postgresql-client-17=17.12-1.pgdg13+1 && \
