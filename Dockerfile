@@ -22,7 +22,7 @@
 # Node.js comes from the official image, pinned to an exact release of the
 # 26 line, LTS since 28 October 2026. Debian stable ships Node.js 20, past
 # its end of life.
-FROM node:26.14.0-trixie-slim@sha256:0266f6c9d930c7e62881a56f737231ea23fc02b0e96703da0784a09032f71389 AS node
+FROM node:26.15.1-trixie-slim@sha256:a74d637856659a6f5bb7e8e815a0c9c0be1901711ae0d0279c1e8a53e8d0c27e AS node
 
 # Debian 13 by name and by dated build (13.8, 23 November 2026): `stable`
 # would jump to the next Debian release on its own the day it ships.
@@ -131,7 +131,7 @@ RUN --mount=type=cache,target=/var/cache/apt,sharing=locked \
 # dashboard runs as `node .../next start`, nothing here installs packages at
 # run time, and npm's bundled tar has fixable HIGH advisories that no npm
 # release has picked up. Install dependencies in a builder image
-# (payram-core does, FROM node:26.14.0) and copy the result in.
+# (payram-core does, FROM node:26.15.1) and copy the result in.
 COPY --from=node /usr/local/bin/node /usr/local/bin/node
 RUN node --version && nginx -v && redis-server --version && \
     /usr/lib/postgresql/17/bin/postgres --version && \
