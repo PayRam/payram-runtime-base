@@ -12,6 +12,7 @@ The image contains the set of system packages every PayRam deployment needs — 
 | Node.js | 26.14.0 (LTS) | official `node:26.14.0-trixie-slim` image (pinned by digest) |
 | npm, npx, corepack | none, on purpose | use a builder image for installs (payram-core builds the dashboard `FROM node:26.14.0`) |
 | PostgreSQL | 17.12 (pinned; stays on 17) | `apt.postgresql.org` |
+| PostgreSQL JIT | none, on purpose: LLVM and llvmjit are left out (~170 MB); `pg_jit_available()` is false, checked at build | — |
 | Redis | 8.12.0 (pinned, modules off) | `packages.redis.io` |
 | nginx | 1.30.8 (pinned, stable line) | `nginx.org` |
 | OpenSSL | 3.5.9 | Debian 13 |
