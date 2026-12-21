@@ -13,7 +13,7 @@ The image contains the set of system packages every PayRam deployment needs — 
 | npm, npx, corepack | none, on purpose | use a builder image for installs (payram-core builds the dashboard `FROM node:26.15.1`) |
 | PostgreSQL | 17.12 (pinned; stays on 17) | `apt.postgresql.org` |
 | PostgreSQL JIT | none, on purpose: LLVM and llvmjit are left out (~170 MB); `pg_jit_available()` is false, checked at build | — |
-| Redis | 8.12.0 (pinned, modules off) | `packages.redis.io` |
+| Redis | 8.12.2 (pinned, modules off) | `packages.redis.io` |
 | nginx | 1.30.9 (pinned, stable line) | `nginx.org` |
 | OpenSSL | 3.5.9 | Debian 13 |
 | Supervisor 4.2.5, gettext-base, wget | Debian 13 | apt |

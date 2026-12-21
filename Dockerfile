@@ -104,7 +104,7 @@ RUN --mount=type=cache,target=/var/cache/apt,sharing=locked \
         wget \
         nginx=1.30.9-1~trixie \
         gettext-base \
-        redis-server=6:8.12.0-1rl1~trixie1 redis-tools=6:8.12.0-1rl1~trixie1 \
+        redis-server=6:8.12.2-1rl1~trixie1 redis-tools=6:8.12.2-1rl1~trixie1 \
         postgresql-17=17.12-1.pgdg13+1 postgresql-client-17=17.12-1.pgdg13+1 && \
     # Redis's package loads its search, JSON, time-series and bloom-filter
     # modules. PayRam uses Redis as a plain cache, so they stay off: less
