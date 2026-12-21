@@ -124,7 +124,13 @@ RUN --mount=type=cache,target=/var/cache/apt,sharing=locked \
     dpkg --purge --force-depends libllvm19 libz3-4 && \
     rm -rf /usr/lib/postgresql/17/lib/llvmjit.so \
            /usr/lib/postgresql/17/lib/llvmjit_types.bc \
-           /usr/lib/postgresql/17/lib/bitcode
+           /usr/lib/postgresql/17/lib/bitcode && \
+    # The locales package (about 16 MB) is only locale sources and
+    # locale-gen; no locale is ever generated here. C, C.UTF-8 and POSIX come
+    # with libc, and the bundled database is created with locale C
+    # (startup.sh runs initdb with no locale set). postgresql-17 lists it as a
+    # dependency, hence --force-depends, as above.
+    dpkg --purge --force-depends locales
 
 # Only the Node.js binary is copied (it needs libatomic1 and libstdc++6,
 # installed above). The image has no npm, npx or corepack on purpose: the
@@ -152,7 +158,8 @@ RUN set -e; \
     rm -rf "$dir" && \
     echo "pg_jit_available=$jit forced-JIT query=$forced" && \
     [ "$jit" = f ] && [ "$forced" = 5000050000 ] && \
-    ! ls /usr/lib/*/libLLVM* /usr/lib/postgresql/17/lib/llvmjit* 2>/dev/null
+    ! ls /usr/lib/*/libLLVM* /usr/lib/postgresql/17/lib/llvmjit* 2>/dev/null && \
+    locale -a | grep -qx C.utf8
 
 LABEL org.opencontainers.image.source="https://github.com/PayRam/payram-runtime-base"
 LABEL org.opencontainers.image.description="Runtime base for PayRam: Debian 13, Node.js 26, PostgreSQL 17, Redis, nginx, supervisor"
