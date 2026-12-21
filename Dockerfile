@@ -24,9 +24,9 @@
 # its end of life.
 FROM node:26.15.1-trixie-slim@sha256:a74d637856659a6f5bb7e8e815a0c9c0be1901711ae0d0279c1e8a53e8d0c27e AS node
 
-# Debian 13 by name and by dated build (13.8, 23 November 2026): `stable`
+# Debian 13 by name and by dated build (13.8, 18 December 2026): `stable`
 # would jump to the next Debian release on its own the day it ships.
-FROM debian:trixie-20261123-slim@sha256:8aa5a7bf5a1955bddbe7d74fcdd0b91ab30e74362a8b73af672b0481b35b44a0
+FROM debian:trixie-20261218-slim@sha256:faa19aad47c2bab02ff384beff2e98af8a452d6a089015a639b502e123d48979
 
 # Signing keys of the vendor repositories, pinned by checksum so a changed key
 # fails the build instead of being trusted silently. Fingerprints (nginx's

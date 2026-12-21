@@ -8,7 +8,7 @@ The image contains the set of system packages every PayRam deployment needs — 
 
 | Component | Version | Source |
 |---|---|---|
-| Debian | 13.8 (trixie), with every security update at build time | `debian:trixie-20261123-slim` (pinned by digest) + `apt-get upgrade` |
+| Debian | 13.8 (trixie), with every security update at build time | `debian:trixie-20261218-slim` (pinned by digest) + `apt-get upgrade` |
 | Node.js | 26.15.1 (LTS) | official `node:26.15.1-trixie-slim` image (pinned by digest) |
 | npm, npx, corepack | none, on purpose | use a builder image for installs (payram-core builds the dashboard `FROM node:26.15.1`) |
 | PostgreSQL | 17.12 (pinned; stays on 17) | `apt.postgresql.org` |
